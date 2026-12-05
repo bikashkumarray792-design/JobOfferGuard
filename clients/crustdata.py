@@ -9,6 +9,7 @@ from clients.mock_data import get_mock_crustdata
 
 CRUSTDATA_URL = "https://api.crustdata.com/company/enrich"
 CRUSTDATA_API_VERSION = "2025-11-01"
+_SESSION = requests.Session()
 
 
 def _clean_domain(website: str) -> str:
@@ -45,7 +46,7 @@ def fetch_company_data(company_name: str, website: str = "") -> Dict:
     }
 
     try:
-        resp = requests.post(CRUSTDATA_URL, headers=headers, json=payload, timeout=15)
+        resp = _SESSION.post(CRUSTDATA_URL, headers=headers, json=payload, timeout=3.5)
         resp.raise_for_status()
         raw = resp.json()
 

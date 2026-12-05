@@ -59,7 +59,11 @@ def _query_virustotal(domain: str) -> Dict:
         return {"checked": False, "malicious": 0, "suspicious": 0}
 
 
-def check_domain_reputation(domain: str, cache_path: Path = DEFAULT_CACHE_PATH) -> Dict:
+def check_domain_reputation(
+    domain: str,
+    cache_path: Path = DEFAULT_CACHE_PATH,
+    whois_info: Dict | None = None,
+) -> Dict:
     """Return domain reputation: {status, age_days, risk_score, reasons}."""
     clean = (domain or "").strip().lower().removeprefix("www.")
     if not clean:
@@ -76,8 +80,8 @@ def check_domain_reputation(domain: str, cache_path: Path = DEFAULT_CACHE_PATH) 
         reasons.append(entry.get("reason", f"Domain '{clean}' found in local scam domain cache."))
         status = "suspicious"
 
-    whois_info = evaluate_domain_age(clean)
-    age_days = whois_info.get("age_days")
+    whois_data = whois_info if whois_info is not None else evaluate_domain_age(clean)
+    age_days = whois_data.get("age_days")
     age_days_int = int(age_days) if isinstance(age_days, int) else 0
 
     if isinstance(age_days, int) and age_days < 90:

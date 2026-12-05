@@ -6,6 +6,8 @@ import re
 from typing import Dict, List
 import requests
 
+_SESSION = requests.Session()
+
 
 SYSTEM_PROMPT = """You are JobOfferGuard, an AI job-offer verification assistant for Indian students and freshers.
 Analyze the provided rule-based signals, Crustdata company data, and Olostep web/news evidence.
@@ -193,7 +195,7 @@ def synthesize_verdict(
     }
 
     try:
-        resp = requests.post(f"{base_url}/chat/completions", headers=headers, json=body, timeout=25)
+        resp = _SESSION.post(f"{base_url}/chat/completions", headers=headers, json=body, timeout=8)
         resp.raise_for_status()
         content = resp.json()["choices"][0]["message"]["content"]
         parsed = _extract_json(content)

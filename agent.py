@@ -1,5 +1,6 @@
 """Core JobOfferGuard agent pipeline: rules + Crustdata + Olostep + LLM (50/50)."""
 
+from concurrent.futures import ThreadPoolExecutor
 from typing import Dict
 from dotenv import load_dotenv
 
@@ -40,22 +41,25 @@ def verify_offer(
     if not company_name:
         raise ValueError("company_name is required")
 
-    # 1. Deterministic red-flag rules
-    rules_result = analyze_offer_rules(
-        company_name=company_name,
-        website=website,
-        offer_text=offer_text,
-        recruiter_email=recruiter_email,
-    )
+    # 1-3. Run rules/WHOIS, Crustdata, Olostep, and language analysis in parallel
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        f_rules = pool.submit(
+            analyze_offer_rules,
+            company_name=company_name,
+            website=website,
+            offer_text=offer_text,
+            recruiter_email=recruiter_email,
+        )
+        f_crust = pool.submit(fetch_company_data, company_name=company_name, website=website)
+        f_olo = pool.submit(fetch_web_evidence, company_name=company_name, website=website)
+        f_lang = pool.submit(analyze_language_quality, offer_text)
 
-    # 2. Crustdata company verification
-    crustdata = fetch_company_data(company_name=company_name, website=website)
+        rules_result = f_rules.result()
+        crustdata = f_crust.result()
+        olostep = f_olo.result()
+        lang_quality = f_lang.result()
 
-    # 3. Olostep website scrape + scam/news search
-    olostep = fetch_web_evidence(company_name=company_name, website=website)
-
-    # 4. LLM synthesis & language quality analysis
-    lang_quality = analyze_language_quality(offer_text)
+    # 4. LLM synthesis
     llm_result = synthesize_verdict(
         company_name=company_name,
         website=website,

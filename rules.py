@@ -182,7 +182,7 @@ def analyze_offer_rules(
         elif whois_res["green_flag"]:
             green_flags.append(whois_res["green_flag"])
 
-        domain_reputation = check_domain_reputation(site_domain)
+        domain_reputation = check_domain_reputation(site_domain, whois_info=whois_res)
         if domain_reputation["status"] == "suspicious":
             for reason in domain_reputation["reasons"]:
                 if reason not in red_flags:

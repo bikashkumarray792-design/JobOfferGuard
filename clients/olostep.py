@@ -1,5 +1,6 @@
 """Olostep Search + Scrape API client with graceful fallback."""
 
+from concurrent.futures import ThreadPoolExecutor
 import os
 from typing import Dict, List
 from urllib.parse import urlparse
@@ -8,6 +9,7 @@ import requests
 from clients.mock_data import get_mock_olostep
 
 OLOSTEP_SEARCH_URL = "https://api.olostep.com/v1/searches"
+_SESSION = requests.Session()
 
 
 def _clean_domain(website: str) -> str:
@@ -27,12 +29,11 @@ def _run_search(api_key: str, query: str, limit: int = 3, include_domains: List[
     payload: Dict = {
         "query": query,
         "limit": limit,
-        "scrape_options": {"formats": ["markdown"], "timeout": 20},
     }
     if include_domains:
         payload["include_domains"] = include_domains
 
-    resp = requests.post(OLOSTEP_SEARCH_URL, headers=headers, json=payload, timeout=25)
+    resp = _SESSION.post(OLOSTEP_SEARCH_URL, headers=headers, json=payload, timeout=2.5)
     resp.raise_for_status()
     data = resp.json()
     result_obj = data.get("result") if isinstance(data.get("result"), dict) else {}
@@ -67,21 +68,14 @@ def fetch_web_evidence(company_name: str, website: str = "") -> Dict:
     domain = _clean_domain(website)
 
     try:
-        if domain:
-            site_hits = _run_search(
-                api_key,
-                query=f"{company_name} careers about",
-                limit=2,
-                include_domains=[domain],
-            )
-            results.extend(site_hits)
-            if site_hits:
-                website_summary = site_hits[0]["snippet"]
-
-        scam_hits = _run_search(api_key, query=f"{company_name} reviews scam fraud", limit=3)
-        news_hits = _run_search(api_key, query=f"{company_name} news", limit=2)
-        results.extend(scam_hits)
-        results.extend(news_hits)
+        query = (
+            f"{company_name} careers reviews scam fraud"
+            if (domain and not domain.endswith(".example"))
+            else f"{company_name} reviews scam fraud news"
+        )
+        results = _run_search(api_key, query, limit=3)
+        if results:
+            website_summary = results[0]["snippet"]
 
         return {
             "found": len(results) > 0,
