@@ -32,7 +32,7 @@
     {
       "parameters": {
         "chatId": "YOUR_TELEGRAM_CHAT_ID",
-        "text": "=🛡️ *JobOfferGuard Result*\n\n*Company:* {{$json.company_name}}\n*Verdict:* {{$json.verdict}} ({{$json.trust_score}}/100)\n*Confidence:* {{$json.confidence}}\n\n*Red Flags:* {{$json.red_flags.length ? $json.red_flags.join('; ') : 'None'}}\n\n_{{$json.disclaimer}}_",
+        "text": "=🛡️ *JobOfferGuard Result*\n\n*Company:* {{$json.company_name}}\n*Verdict:* {{$json.verdict}} ({{$json.trust_score}}/100)\n*Confidence:* {{$json.confidence}}\n\n*Red Flags:* {{$json.red_flags.length ? $json.red_flags.join('; ') : 'None'}}",
         "additionalFields": {
           "parse_mode": "Markdown"
         }

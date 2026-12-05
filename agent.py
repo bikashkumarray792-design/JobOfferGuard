@@ -11,8 +11,6 @@ from llm import analyze_language_quality, synthesize_verdict
 
 load_dotenv()
 
-DISCLAIMER = "Guidance only, not proof."
-
 
 def _dedupe(items: list[str]) -> list[str]:
     seen = set()
@@ -132,7 +130,6 @@ def verify_offer(
         "integration_warnings": integration_warnings,
         "company_profile": crustdata,
         "web_evidence_count": len(olostep.get("search_results", [])),
-        "disclaimer": DISCLAIMER,
     }
 
 

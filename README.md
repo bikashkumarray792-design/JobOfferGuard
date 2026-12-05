@@ -4,8 +4,6 @@
 
 Built for **Homingo Hack Days (Agents Track)** — helping students and freshers in India spot fake internship/job offers (registration fees, WhatsApp-only HR, fake brand domains, KYC theft) before paying or sharing sensitive documents.
 
-> **Disclaimer:** Guidance only, not proof.
-
 ---
 
 ## Problem
@@ -143,7 +141,7 @@ Import `n8n/offercheck_workflow.json` into n8n:
 ---
 
 ## Limitations & Future Work
-- **Limitations:** Guidance only, not legal proof; newly registered domains without WHOIS age checks may still need manual verification.
+- **Limitations:** Automated checks are risk indicators and newly registered or private domains may still need manual verification.
 - **Future Work:** WHOIS domain-age lookup, WhatsApp bot integration, and crowdsourced scam-domain blocklist.
 
 ## Tools & Credits

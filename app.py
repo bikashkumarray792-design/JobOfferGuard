@@ -48,7 +48,7 @@ st.title("🛡️ JobOfferGuard")
 st.markdown("**Verify any company or job offer before you say yes.**")
 st.caption(
     "1. Enter offer details (or pick a **Demo Preset** / upload a **PDF or screenshot** in the sidebar) → "
-    "2. Click **Verify Offer** → 3. Review the Trust Score, evidence status, and next steps. • *Guidance only, not proof.*"
+    "2. Click **Verify Offer** → 3. Review the Trust Score, evidence status, and next steps."
 )
 
 with st.sidebar:
@@ -231,8 +231,7 @@ if "last_result" in st.session_state:
         f"Verdict: {verdict} ({score}/100) | Confidence: {confidence}\n"
         f"Breakdown: Rules {bd['rule_score']}/100 | LLM {bd['llm_score']}/100\n\n"
         f"Red Flags:\n" + ("\n".join(f"- {x}" for x in res["red_flags"]) or "- None") + "\n\n"
-        f"Green Flags:\n" + ("\n".join(f"- {x}" for x in res["green_flags"]) or "- None") + "\n\n"
-        f"Disclaimer: {res['disclaimer']}\n"
+        f"Green Flags:\n" + ("\n".join(f"- {x}" for x in res["green_flags"]) or "- None") + "\n"
     )
     st.download_button(
         "⬇️ Download Safety Report (.txt)",
@@ -248,15 +247,12 @@ if "last_result" in st.session_state:
             f"⚠️ JobOfferGuard Alert for {res['company_name']}\n"
             f"Verdict: {verdict} ({score}/100)\n"
             f"Why: {flags_summary}\n"
-            f"Do NOT pay any registration/deposit fee or share Aadhaar/PAN before verifying.\n"
-            f"({res['disclaimer']})"
+            f"Do NOT pay any registration/deposit fee or share Aadhaar/PAN before verifying."
         )
         st.code(warning_msg, language=None)
 
     with st.expander("🏢 Company Profile Data (Crustdata)"):
         st.json(res["company_profile"])
-
-    st.info(f"**Disclaimer:** {res['disclaimer']}")
 
 if st.session_state["history"]:
     st.divider()
