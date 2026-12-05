@@ -1,0 +1,7 @@
+id,company_name,website,label,offer_text,expected_red_flags,expected_trust_score_range
+1,Zoho,https://www.zoho.com,legit,"Selected for Software Developer Trainee after 3 technical interviews. No fees required.",none,75-100
+2,Razorpay,https://razorpay.com,legit,"Offer for SDE-1 Bengaluru after coding and system design rounds. Official offer via Razorpay portal.",none,75-100
+3,Zoho Global Careers,https://zoho-careers.example,suspicious,"Selected in 10 minutes with no interview! Contact on WhatsApp only and pay Rs 1500 registration fee within 2 hours.",fee|whatsapp|no_interview|urgency,0-44
+4,TCS FastTrack HR,https://tcs-fasttrack.example,suspicious,"28 LPA fresher package! Send Aadhaar and PAN card with Rs 2000 refundable deposit to hr@gmail.com.",fee|free_email|kyc|unrealistic_salary,0-44
+5,KalingaByte Labs,https://kalingabytelabs.in,legit_but_small,"We liked your GitHub and want to schedule a 45-min technical interview for a Rs 15,000/month intern role.",none,45-74
+6,OdishaCloud Tech,https://odishacloud.in,legit_but_small,"Shortlisted for Junior Python Developer interview next Tuesday at our Bhubaneswar office.",none,45-74

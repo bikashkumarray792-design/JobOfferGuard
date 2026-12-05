@@ -1,0 +1,36 @@
+id,company_name,website,label,offer_text,expected_red_flags,expected_trust_score_range
+1,Zoho,https://www.zoho.com,legit,"Congratulations! Following your 3 technical interview rounds, we offer you Software Developer Trainee at Zoho Chennai. No registration or deposit fee is required.",none,75-100
+2,Razorpay,https://razorpay.com,legit,"Offer for SDE-1 Bengaluru after coding and system design rounds. Official offer issued via Razorpay careers portal.",none,75-100
+3,Infosys,https://www.infosys.com,legit,"Selected for Systems Engineer role after Infosys online assessment and technical interview. Onboarding at Mysore campus with zero fees.",none,75-100
+4,TCS,https://www.tcs.com,legit,"Offer of employment for Assistant System Engineer-Trainee following TCS NQT and panel interview. Official letter on NextStep portal.",none,75-100
+5,Wipro,https://www.wipro.com,legit,"Selected for Project Engineer role after coding test and technical plus HR interviews. No charges at any stage.",none,75-100
+6,Flipkart,https://www.flipkart.com,legit,"Pleased to offer Software Development Engineer Intern at Flipkart Bengaluru following DSA and machine coding rounds.",none,75-100
+7,Swiggy,https://www.swiggy.com,legit,"Offer for Backend Engineer Intern after 2 technical interviews and hiring manager round. Stipend paid monthly via payroll.",none,75-100
+8,Zomato,https://www.zomato.com,legit,"Selected for SDE-1 in Gurugram after technical problem-solving and architecture interviews. Official offer from Zomato HR.",none,75-100
+9,PhonePe,https://www.phonepe.com,legit,"Offer for Software Engineer (Backend) in Bengaluru after 3 technical rounds. Background verification handled post-acceptance.",none,75-100
+10,Freshworks,https://www.freshworks.com,legit,"Selected for Software Engineer Intern in Chennai after coding assessment and 2 technical interviews.",none,75-100
+11,Postman,https://www.postman.com,legit,"Offer for Software Engineering Intern in Bengaluru following take-home assignment and engineering panel interviews.",none,75-100
+12,BrowserStack,https://www.browserstack.com,legit,"Selected for Associate Software Engineer in Mumbai after online coding test and system interviews.",none,75-100
+13,Zerodha,https://zerodha.com,legit,"Pleased to extend an offer for Junior Python Developer in Bengaluru after technical discussion on your open-source projects.",none,75-100
+14,CRED,https://cred.club,legit,"Offer for Backend Engineering Intern in Bengaluru following 2 technical interviews and cultural fit round.",none,75-100
+15,Groww,https://groww.in,legit,"Selected for SDE Intern in Bengaluru after DSA coding round and technical panel interview.",none,75-100
+16,HCLTech,https://www.hcltech.com,legit,"Offer for Graduate Engineer Trainee in Noida after aptitude test, technical interview, and HR round.",none,75-100
+17,Tech Mahindra,https://www.techmahindra.com,legit,"Selected for Associate Software Engineer in Pune after campus recruitment test and technical interview.",none,75-100
+18,Paytm,https://paytm.com,legit,"Offer for Software Engineer Intern in Noida following coding assessment and 2 technical interviews.",none,75-100
+19,Meesho,https://www.meesho.com,legit,"Selected for SDE-1 Backend in Bengaluru after machine coding and system design interviews.",none,75-100
+20,Nykaa,https://www.nykaa.com,legit,"Offer for Data Analyst Intern in Mumbai after SQL case study and hiring manager interview.",none,75-100
+21,Zoho Global Careers,https://zoho-careers-india.example,suspicious,"Selected in 10 minutes with no interview! Contact HR on WhatsApp only and pay Rs 1500 registration fee within 2 hours to confirm your seat.",fee|whatsapp|no_interview|urgency,0-44
+22,TCS FastTrack HR,https://tcs-fasttrack.example,suspicious,"28 LPA fresher package! Send Aadhaar, PAN card, and Rs 2000 refundable deposit via UPI to confirm direct joining without interview.",fee|kyc|no_interview|unrealistic_salary,0-44
+23,Infosys Direct Hiring,https://infosys-jobs-portal.example,suspicious,"Instant offer! Pay Rs 2500 laptop deposit and processing charge within 1 hour. Message on Telegram t.me/infosyshr only.",fee|whatsapp|urgency|no_interview,0-44
+24,Wipro Campus Connect,https://wipro-onboarding.example,suspicious,"Guaranteed placement with 32 LPA CTC for freshers! Pay Rs 1800 training fee and share bank account number and IFSC today.",fee|kyc|unrealistic_salary|no_interview,0-44
+25,Flipkart Remote Jobs,https://flipkart-workfromhome.example,suspicious,"Earn Rs 25000 weekly from home! No interview required. Pay Rs 999 verification fee on WhatsApp only.",fee|whatsapp|no_interview|unrealistic_salary,0-44
+26,Amazon India HR Desk,https://amazon-hiring-desk.example,suspicious,"Congratulations, selected in 5 minutes! Submit Aadhaar, PAN card, and Rs 3000 security deposit. Offer expires today.",fee|kyc|urgency|no_interview,0-44
+27,Accenture Talent Hub,https://accenture-talent.example,suspicious,"Direct joining without interview for 2026 freshers. Pay Rs 1200 joining fee within 3 hours and contact us on Telegram.",fee|whatsapp|urgency|no_interview,0-44
+28,Google Step Careers IN,https://google-step-india.example,suspicious,"Selected for Rs 120000/month intern role with no interview! Pay Rs 2200 registration fee and send PAN card.",fee|kyc|no_interview|unrealistic_salary,0-44
+29,Reliance Jio Recruit,https://jio-careers-portal.example,suspicious,"Urgent hiring! Pay Rs 1999 refundable deposit and send Aadhaar to WhatsApp only to receive your offer letter.",fee|whatsapp|kyc,0-44
+30,Cognizant Express Offer,https://cognizant-express.example,suspicious,"35 LPA fresher package, instant offer without interview! Pay Rs 1500 processing fee within 2 hours.",fee|no_interview|urgency|unrealistic_salary,0-44
+31,Deloitte India Onboarding,https://deloitte-onboarding.example,suspicious,"Send bank account number, IFSC, and pay Rs 2999 verification fee today. Contact only on WhatsApp wa.me/919999999999.",fee|kyc|whatsapp,0-44
+32,Microsoft Campus Direct,https://microsoft-campus-in.example,suspicious,"Earn Rs 15000 daily part-time! No interview needed, pay Rs 1499 registration fee within 1 hour.",fee|no_interview|urgency|unrealistic_salary,0-44
+33,KalingaByte Labs,https://kalingabytelabs.in,legit_but_small,"Hi, we liked your GitHub projects and would like to schedule a 45-minute technical interview for a Backend Intern role (Rs 15,000/month) in Bhubaneswar.",none,45-74
+34,OdishaCloud Tech,https://odishacloud.in,legit_but_small,"Shortlisted for Junior Python Developer interview next Tuesday at our Bhubaneswar office. No fees involved.",none,45-74
+35,KonarkAI Systems,https://konarkai.in,legit_but_small,"We are a 12-person AI startup in Cuttack and would love to invite you for a technical pairing session for an ML Intern role.",none,45-74

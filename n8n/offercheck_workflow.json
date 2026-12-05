@@ -1,0 +1,73 @@
+{
+  "name": "JobOfferGuard Telegram Alert Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "offercheck",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "1",
+      "name": "Offer Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/check",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"company_name\": \"{{$json.body.company_name}}\",\n  \"website\": \"{{$json.body.website || ''}}\",\n  \"offer_text\": \"{{$json.body.offer_text || ''}}\",\n  \"recruiter_email\": \"{{$json.body.recruiter_email || ''}}\"\n}",
+        "options": {}
+      },
+      "id": "2",
+      "name": "Call JobOfferGuard API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "=🛡️ *JobOfferGuard Result*\n\n*Company:* {{$json.company_name}}\n*Verdict:* {{$json.verdict}} ({{$json.trust_score}}/100)\n*Confidence:* {{$json.confidence}}\n\n*Red Flags:* {{$json.red_flags.length ? $json.red_flags.join('; ') : 'None'}}\n\n_{{$json.disclaimer}}_",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "3",
+      "name": "Send Telegram Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "Offer Webhook": {
+      "main": [
+        [
+          {
+            "node": "Call JobOfferGuard API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call JobOfferGuard API": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {}
+}
